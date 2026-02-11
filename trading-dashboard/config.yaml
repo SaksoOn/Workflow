@@ -1,0 +1,46 @@
+# 한국투자증권 API 설정
+# 실제 사용 시 본인의 API 키로 교체하세요
+kis_api:
+  app_key: "YOUR_APP_KEY"
+  app_secret: "YOUR_APP_SECRET"
+  account_no: "YOUR_ACCOUNT_NO"
+  # 실전: "prod" / 모의: "virtual"
+  environment: "virtual"
+  base_url_prod: "https://openapi.koreainvestment.com:9443"
+  base_url_virtual: "https://openapivts.koreainvestment.com:29443"
+
+# 매매 설정
+trading:
+  # 매매 금지 시간대 (HH:MM 형식)
+  blocked_times:
+    - start: "09:00"
+      end: "09:10"
+      reason: "시초가 변동성"
+    - start: "11:30"
+      end: "13:00"
+      reason: "점심시간 저유동성"
+    - start: "15:20"
+      end: "15:30"
+      reason: "장 마감 임박"
+
+  # 돌파 판정 기준
+  breakout:
+    # 거래량 증가 배율 (직전 N개 캔들 평균 대비)
+    volume_multiplier: 1.5
+    volume_lookback: 5
+    # 몸통 vs 위꼬리 비율 (몸통이 이 비율 이상이면 강한 돌파)
+    body_to_wick_ratio: 1.5
+    # 강한 돌파 판정 거래량 배율
+    strong_volume_multiplier: 2.5
+
+# 감시 종목 (종목코드)
+watchlist:
+  - code: "005930"
+    name: "삼성전자"
+  - code: "000660"
+    name: "SK하이닉스"
+  - code: "035720"
+    name: "카카오"
+
+# 데이터 갱신 주기 (초)
+refresh_interval: 10
